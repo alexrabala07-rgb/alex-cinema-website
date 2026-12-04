@@ -1,0 +1,859 @@
+/* =========================================================
+   ALEX RABALA — CINEMA PORTFOLIO   
+   ========================================================= */
+
+/* 1. FONT AND GLOBAL RESET */
+@font-face {
+    font-family: "Gotham";
+    src: url("fonts/Gotham-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #FDDF8A;
+    color: #24201D;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* 2. HERO */
+.hero {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    min-height: 500px;
+    background-color: #FDDF8A;
+    overflow: hidden;
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 40px 50px;
+}
+
+.hero h1 {
+    margin: 0;
+    color: #E51D25;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: clamp(64px, 11vw, 156px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+}
+
+.hero .intro {
+    max-width: 260px;
+    margin: 25px 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#me {
+    width: 100%;
+    min-height: 500px;
+    overflow: hidden;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease;
+}
+
+#me:hover {
+    filter: grayscale(0%);
+}
+
+#me img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.hero .button {
+    position: static;
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 35px;
+    background: #E51D25;
+    color: #FDDF8A;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.hero .button:hover {
+    background-color: #B8171D;
+    transform: translateY(-3px);
+}
+
+/* 3. ABOUT / MY CINEMA LIBRARY */
+.about {
+    min-height: 300px;
+    padding: 25px 5%;
+    background-color: #FDF7F2;
+}
+
+.about h1 {
+    margin: 0 0 35px;
+    color: #E51D25;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.about-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 70px;
+}
+
+.about-image {
+    width: 40%;
+}
+
+.about-image img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.about-text {
+    width: 50%;
+    color: #333;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* 4. MOVIE GALLERY*/
+#gallery {
+    padding: 45px 5% 70px;
+    background-color: #FDDF8A;
+}
+
+#gallery h2 {
+    margin: 0 0 35px;
+    color: #E51D25;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: clamp(38px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "one two"
+        "three four";
+    gap: 22px;
+}
+
+.movie-card:nth-child(1) { grid-area: one; }
+.movie-card:nth-child(2) { grid-area: two; }
+.movie-card:nth-child(3) { grid-area: three; }
+.movie-card:nth-child(4) { grid-area: four; }
+
+.movie-card {
+    position: relative;
+    min-width: 0;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #222;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2);
+}
+
+.movie-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.movie-card:hover img {
+    transform: scale(1.1);
+}
+
+.movie-card::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.9),
+        rgba(0, 0, 0, 0.05) 75%
+    );
+    pointer-events: none;
+}
+
+.movie-details {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 25px;
+    color: #fff;
+}
+
+.movie-details span {
+    color: #FDDF8A;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.movie-details h3 {
+    margin: 8px 0;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: 23px;
+}
+
+.movie-details p {
+    max-width: 350px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* 5. GALLERY-TO-RELEASE TRANSITION */
+.section-transition {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 45px 8%;
+    background-color: #FDDF8A;
+}
+
+.transition-line {
+    flex: 1;
+    max-width: 180px;
+    height: 1px;
+    background-color: #E51D25;
+}
+
+.section-transition span {
+    color: #E51D25;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+/* Scroll reveal is activated by script.js */
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 6. AWAITING RELEASE */
+#awaiting-release {
+    padding: 65px 5%;
+    background-color: #E51D25;
+}
+
+#awaiting-release > h2 {
+    margin: 0 0 35px;
+    color: #FFDF8A;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.release-card {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    background-color: #222;
+}
+
+.release-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    transition: transform 0.6s ease;
+}
+
+.release-card:hover img {
+    transform: scale(1.04);
+}
+
+.release-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 280px;
+    padding: 20px 40px;
+    transform: translate(-50%, -50%);
+    background-color: #E51D25;
+    color: #FDDF8A;
+    text-align: center;
+    transition: padding 0.3s ease;
+}
+
+.release-title span {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.release-title h3 {
+    margin: 10px 0 0;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: clamp(25px, 4vw, 45px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+}
+
+.release-card:hover .release-title {
+    padding: 25px 45px;
+}
+
+.release-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    color: #FDDF8A;
+}
+
+.release-info h3 {
+    margin: 0 0 8px;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: 19px;
+}
+
+.release-info p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.release-year {
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.release-description {
+    max-width: 650px;
+    margin-top: 15px;
+    color: #FDDF8A;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* RECOMMENDATIONS SECTION */
+
+#recommendations {
+    background-color: #FDF7F2;
+    padding: 65px 5%;
+}
+
+/* MAIN TWO-COLUMN LAYOUT */
+
+.recommendation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(35px, 6vw, 80px);
+    align-items: start;
+}
+
+/* LEFT HEADING */
+
+.recommendation-title {
+    min-width: 0;
+}
+
+.recommendation-title h2 {
+    color: #E51D25;
+    font-family: 'Gotham', Arial, sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* RIGHT FORM */
+
+.recommendation-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 550px;
+}
+
+.recommendation-content h3 {
+    color: #422C20;
+    font-family: 'Gotham', Arial, sans-serif;
+    font-size: 22px;
+    margin: 0 0 25px;
+}
+
+/* FORM GROUPS */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #422C20;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: none;
+    border-bottom: 1px solid #C9BBAF;
+    background: transparent;
+    padding: 12px 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #422C20;
+    outline: none;
+    border-radius: 0;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-bottom: 2px solid #E51D25;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* GENRE AND YEAR */
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* CONTACT DIVIDER */
+
+.contact-divider {
+    height: 1px;
+    background-color: #E5DCCF;
+    margin: 40px 0;
+}
+
+/* SUBMIT BUTTON */
+
+.submit-button {
+    background-color: #E51D25;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #B8171D;
+    transform: translateY(-3px);
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 750px) {
+
+    .recommendation-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .recommendation-title h2 {
+        font-size: 38px;
+    }
+
+    .recommendation-content {
+        max-width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #recommendations {
+        padding: 40px 6%;
+    }
+
+    .recommendation-title h2 {
+        font-size: 34px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
+
+}
+
+
+/* 8. FOOTER
+   --------------------------------------------------------- */
+.main-footer {
+    padding: 35px 5% 25px;
+    background-color: #E51D25;
+    color: #FDDF8A;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 45px;
+}
+
+.footer-top h1 {
+    margin: 0;
+    color: #FDDF8A;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 650px;
+}
+
+.footer-group h4 {
+    margin: 0 0 15px;
+    color: #FDDF8A;
+    font-family: "Gotham", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.platform-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.platform-links a {
+    color: #FFF9F1;
+    font-size: 13px;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.platform-links a:hover {
+    opacity: 0.65;
+}
+
+.social-icons a {
+    display: inline-block;
+    color: #FDDF8A;
+    font-size: 23px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+    transform: translateY(-5px);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 45px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(253, 223, 138, 0.35);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #FDDF8A;
+    font-size: 11px;
+}
+
+/* 9. TABLET RESPONSIVENESS
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 55% 45%;
+    }
+
+    .hero-text {
+        padding: 30px;
+    }
+
+    .gallery-container {
+        gap: 15px;
+    }
+
+    .movie-card {
+        height: 280px;
+    }
+
+    .movie-details {
+        padding: 15px;
+    }
+
+    .movie-details h3 {
+        font-size: 17px;
+    }
+
+    .release-card {
+        height: 350px;
+    }
+}
+
+/* 10. MOBILE RESPONSIVENESS
+   --------------------------------------------------------- */
+@media (max-width: 600px) {
+    .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .hero-text {
+        width: 100%;
+        min-height: 300px;
+        padding: 30px 6%;
+    }
+
+    .hero h1 {
+        font-size: clamp(54px, 14vw, 78px);
+        line-height: 0.92;
+        letter-spacing: -3px;
+        overflow-wrap: anywhere;
+    }
+
+    #me {
+        width: 100%;
+        height: 400px;
+        min-height: 0;
+    }
+
+    #me img {
+        object-position: center top;
+    }
+
+    .hero .button {
+        margin-top: 15px;
+    }
+
+    .about {
+        padding: 30px 6%;
+    }
+
+    .about h1 {
+        font-size: 34px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .about-image,
+    .about-text {
+        width: 100%;
+    }
+
+    .about-image img {
+        height: auto;
+        max-height: 280px;
+    }
+
+    #gallery {
+        padding: 35px 5% 50px;
+    }
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "one"
+            "two"
+            "three"
+            "four";
+        gap: 20px;
+    }
+
+    .movie-card {
+        height: 320px;
+        border-radius: 10px;
+    }
+
+    .movie-details h3 {
+        font-size: 21px;
+    }
+
+    .movie-details p {
+        font-size: 12px;
+    }
+
+    .section-transition {
+        gap: 15px;
+        padding: 35px 8%;
+    }
+
+    .section-transition span {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    #awaiting-release {
+        padding: 40px 5%;
+    }
+
+    .release-card {
+        height: 300px;
+    }
+
+    .release-title {
+        min-width: 230px;
+        padding: 18px 25px;
+    }
+
+    .release-title h3 {
+        font-size: 28px;
+    }
+
+    .release-info h3 {
+        font-size: 15px;
+    }
+
+    .release-description {
+        font-size: 11px;
+    }
+
+    #recommendations {
+        padding: 40px 6%;
+    }
+
+    .recommendation-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .recommendation-title h2 {
+        font-size: 36px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
+
+    .main-footer {
+        padding: 35px 6% 20px;
+    }
+
+    .footer-top {
+        margin-bottom: 35px;
+    }
+
+    .footer-top h1 {
+        font-size: clamp(38px, 10vw, 48px);
+        letter-spacing: -2px;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* 11. ACCESSIBILITY: REDUCED MOTION
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
